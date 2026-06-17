@@ -1,0 +1,19 @@
+# Python venv
+.venv/
+__pycache__/
+*.pyc
+
+# Datasets (Roboflow logistics, CC BY 4.0 — download separately, see README)
+train/
+valid/
+test/
+
+# Pretrained weights (downloaded by ultralytics on demand)
+/yolo26n.pt
+/yolo26s.pt
+
+# Training logs (large, contain progress-bar spam)
+*.log
+
+# OS
+.DS_Store
