@@ -36,4 +36,26 @@ python predict_demo.py   # test 이미지 샘플 추론(박스 시각화)
 - 강함 (mAP50 0.9+): truck, forklift, traffic light, van, safety vest, qr code, traffic cone, cardboard box
 - 약함 (놓침 많음): fire (0.52), road sign (0.47), freight container (0.59) — 형태가 모호하거나 데이터가 적은 클래스
 
-학습 곡선·혼동행렬 등은 `runs/detect/runs/logistics_yolo26s/` 참고. 가중치는 `runs/detect/runs/logistics_yolo26s/weights/best.pt`.
+### 학습 곡선
+![training curves](runs/detect/runs/logistics_yolo26s/results.png)
+
+### 혼동 행렬 (normalized)
+![confusion matrix](runs/detect/runs/logistics_yolo26s/confusion_matrix_normalized.png)
+
+### Precision-Recall 곡선
+![PR curve](runs/detect/runs/logistics_yolo26s/BoxPR_curve.png)
+
+### Validation 예측 예시
+![validation predictions](runs/detect/runs/logistics_yolo26s/val_batch0_pred.jpg)
+
+## 추론 결과 예시 (test 셋, best.pt)
+
+| 트럭 (truck 0.96) | 안전모·작업자 다중 탐지 |
+|---|---|
+| ![truck](runs/detect/runs/detect/predict_demo/image10.jpg) | ![helmets](runs/detect/runs/detect/predict_demo/image19.jpg) |
+
+| 화재·연기 (어려운 클래스) | 지게차 작업장 |
+|---|---|
+| ![fire smoke](runs/detect/runs/detect/predict_demo/image8.jpg) | ![forklift](runs/detect/runs/detect/predict_demo/image16.jpg) |
+
+가중치는 `runs/detect/runs/logistics_yolo26s/weights/best.pt`.
